@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CLICK THE DAMN BUTTON.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- GLITCH EFFECT -->
+    <div id="glitch-overlay"></div>
+
+    <div class="game-window">
+
+        <header class="window-header">
+            <span>☠ CLICK.EXE</span>
+            <span class="window-controls">_ □ X</span>
+        </header>
+
+        <main class="game-content">
+
+            <div class="status">
+                <span class="online-dot"></span>
+                SYSTEM ONLINE
+            </div>
+
+            <h1>CLICK THE DAMN BUTTON.</h1>
+
+            <p class="subtitle">
+                You have a life. This button doesn't.
+            </p>
+
+            <!-- COUNTER -->
+            <section class="counter-box">
+                <p>TOTAL CLICKS</p>
+                <div id="click-count">0</div>
+                <span>CLICK(S) DETECTED</span>
+            </section>
+
+            <!-- MAIN BUTTON -->
+            <section class="button-area">
+
+                <div id="button-stage">
+                    <button id="click-button">
+                        CLICK ME!!
+                    </button>
+                </div>
+
+                <p id="random-message">
+                    Welcome. Please waste your time.
+                </p>
+
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <span>YOUR RANK</span>
+                    <strong id="rank">Nobody</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>SESSION CLICKS</span>
+                    <strong id="session-count">0</strong>
+                </div>
+
+            </section>
+
+            <!-- ACHIEVEMENTS -->
+            <section class="achievement-box">
+                <h2>🏆 YOUR USELESS ACHIEVEMENTS</h2>
+
+                <div id="achievement-list">
+                    <p class="locked">
+                        No achievements yet. Pathetic.
+                    </p>
+                </div>
+            </section>
+
+            <div class="disclaimer">
+                ⚠ WARNING: THIS GAME HAS NO PURPOSE.
+            </div>
+
+        </main>
+
+        <footer>
+            © 2000-2026 CLICK.EXE | MADE FOR NO REASON
+        </footer>
+
+    </div>
+
+    <!-- RANDOM POPUP -->
+    <div id="popup-overlay" class="hidden">
+
+        <div class="popup-window">
+
+            <div class="popup-header">
+                SYSTEM MESSAGE
+                <button id="close-popup">X</button>
+            </div>
+
+            <div class="popup-content">
+                <span>⚠️</span>
+
+                <p id="popup-message">
+                    Something is wrong.
+                </p>
+
+                <button id="popup-ok">OKAY I GUESS</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

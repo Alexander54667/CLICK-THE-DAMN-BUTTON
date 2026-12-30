@@ -1,0 +1,408 @@
+
+/* =================================
+   1. GET HTML ELEMENTS
+================================= */
+
+const clickButton = document.getElementById("click-button");
+const clickCount = document.getElementById("click-count");
+const sessionCount = document.getElementById("session-count");
+const randomMessage = document.getElementById("random-message");
+const rankText = document.getElementById("rank");
+
+const buttonStage = document.getElementById("button-stage");
+
+const popupOverlay = document.getElementById("popup-overlay");
+const popupMessage = document.getElementById("popup-message");
+const closePopup = document.getElementById("close-popup");
+const popupOk = document.getElementById("popup-ok");
+
+const achievementList = document.getElementById("achievement-list");
+
+
+/* =================================
+   2. GAME DATA
+================================= */
+
+// Load previous clicks
+let totalClicks = Number(localStorage.getItem("totalClicks")) || 0;
+
+// Session clicks
+let currentSession = 0;
+
+// Fake counter status
+let isFakeCounter = false;
+
+
+/* =================================
+   3. RANDOM MESSAGES
+================================= */
+
+const messages = [
+    "Why are you still here?",
+    "Your finger needs therapy.",
+    "Congratulations. You clicked.",
+    "The button is judging you.",
+    "Touch grass. Please.",
+    "This is getting concerning.",
+    "You have too much free time.",
+    "The government knows.",
+    "ERROR: PRODUCTIVITY NOT FOUND.",
+    "Are you winning, son?",
+    "Your mouse is suffering.",
+    "Absolutely pointless. Amazing.",
+    "Stop. Get some help.",
+    "The button has trust issues.",
+    "I miss my old life."
+];
+
+
+/* =================================
+   4. RANDOM POPUP MESSAGES
+================================= */
+
+const popupMessages = [
+    "Your computer has been disappointed.",
+    "Are you sure this is how you want to spend your life?",
+    "A wild potato has appeared.",
+    "Your mouse requested a vacation.",
+    "ERROR 404: PURPOSE NOT FOUND.",
+    "The button wants to speak to your manager.",
+    "Congratulations. Nothing happened.",
+    "Please reconsider your life choices.",
+    "This popup was unnecessary.",
+    "The internet is concerned about you."
+];
+
+
+/* =================================
+   5. PLAYER RANK
+================================= */
+
+function getRank(clicks) {
+
+    if (clicks >= 10000) {
+        return "Click God";
+    }
+    else if (clicks >= 1000) {
+        return "Button CEO";
+    }
+    else if (clicks >= 100) {
+        return "Click Addict";
+    }
+    else if (clicks >= 10) {
+        return "Finger Worker";
+    }
+    else if (clicks >= 1) {
+        return "Nobody";
+    }
+    else {
+        return "Unemployed";
+    }
+
+}
+
+
+/* =================================
+   6. UPDATE DISPLAY
+================================= */
+
+function updateDisplay() {
+
+    // Normal counter
+    if (!isFakeCounter) {
+        clickCount.textContent = totalClicks;
+    }
+
+    sessionCount.textContent = currentSession;
+
+    rankText.textContent = getRank(totalClicks);
+
+}
+
+
+/* =================================
+   7. RANDOM MESSAGE
+================================= */
+
+function showRandomMessage() {
+
+    const randomIndex = Math.floor(
+        Math.random() * messages.length
+    );
+
+    randomMessage.textContent = messages[randomIndex];
+
+}
+
+
+/* =================================
+   8. ESCAPING BUTTON
+================================= */
+
+buttonStage.addEventListener("pointermove", function(event) {
+
+    // Only escape from a mouse cursor
+    if (event.pointerType !== "mouse") return;
+
+    const buttonRect = clickButton.getBoundingClientRect();
+
+    const mouseX = event.clientX;
+    const mouseY = event.clientY;
+
+    const buttonCenterX =
+        buttonRect.left + buttonRect.width / 2;
+
+    const buttonCenterY =
+        buttonRect.top + buttonRect.height / 2;
+
+    const distance = Math.hypot(
+        mouseX - buttonCenterX,
+        mouseY - buttonCenterY
+    );
+
+    // Run away when cursor gets close
+    if (distance < 65) {
+
+        const maxX = buttonStage.clientWidth / 2 - clickButton.offsetWidth / 2;
+        const maxY = buttonStage.clientHeight / 2 - clickButton.offsetHeight / 2;
+
+        const randomX = (Math.random() * 2 - 1) * Math.max(0, maxX);
+        const randomY = (Math.random() * 2 - 1) * Math.max(0, maxY);
+
+        clickButton.style.left = `calc(50% + ${randomX}px)`;
+        clickButton.style.top = `calc(50% + ${randomY}px)`;
+
+        randomMessage.textContent =
+            "HAHA! YOU CAN'T CATCH ME.";
+    }
+
+});
+
+
+/* =================================
+   9. FAKE COUNTER
+================================= */
+
+function activateFakeCounter() {
+
+    if (isFakeCounter) return;
+
+    isFakeCounter = true;
+
+    // Lie about the actual number
+    const fakeNumber = totalClicks + Math.floor(
+        Math.random() * 1000
+    ) + 100;
+
+    clickCount.textContent = fakeNumber;
+
+    randomMessage.textContent =
+        "THE COUNTER IS LYING TO YOU.";
+
+    // Restore real number
+    setTimeout(function() {
+
+        isFakeCounter = false;
+
+        clickCount.textContent = totalClicks;
+
+    }, 1500);
+
+}
+
+
+/* =================================
+   10. RANDOM POPUP
+================================= */
+
+function showPopup() {
+
+    const randomIndex = Math.floor(
+        Math.random() * popupMessages.length
+    );
+
+    popupMessage.textContent = popupMessages[randomIndex];
+
+    popupOverlay.classList.remove("hidden");
+
+}
+
+
+function hidePopup() {
+
+    popupOverlay.classList.add("hidden");
+
+}
+
+
+closePopup.addEventListener("click", hidePopup);
+popupOk.addEventListener("click", hidePopup);
+
+
+/* =================================
+   11. SCREEN GLITCH
+================================= */
+
+function activateGlitch() {
+
+    document.body.classList.add("glitch");
+
+    randomMessage.textContent =
+        "SYSTEM FAILURE. JUST KIDDING.";
+
+    setTimeout(function() {
+
+        document.body.classList.remove("glitch");
+
+    }, 900);
+
+}
+
+
+/* =================================
+   12. ACHIEVEMENT SYSTEM
+================================= */
+
+const achievements = [
+    {
+        clicks: 1,
+        name: "First Mistake",
+        description: "You clicked the button."
+    },
+    {
+        clicks: 10,
+        name: "Finger Worker",
+        description: "Your finger has a job now."
+    },
+    {
+        clicks: 100,
+        name: "Click Addict",
+        description: "This is getting suspicious."
+    },
+    {
+        clicks: 500,
+        name: "Unpaid Employee",
+        description: "500 clicks. No salary."
+    },
+    {
+        clicks: 700,
+        name: "Button CEO",
+        description: "You really need a hobby."
+    },
+    {
+        clicks: 1000,
+        name: "Touch Grass",
+        description: "Please go outside."
+    }
+];
+
+
+function updateAchievements() {
+
+    // Load unlocked achievements
+    let unlocked = JSON.parse(
+        localStorage.getItem("achievements") || "[]"
+    );
+
+    achievements.forEach(function(achievement) {
+
+        // Check if player reached the milestone
+        if (
+            totalClicks >= achievement.clicks &&
+            !unlocked.includes(achievement.clicks)
+        ) {
+
+            unlocked.push(achievement.clicks);
+
+            randomMessage.textContent =
+                "🏆 ACHIEVEMENT UNLOCKED: " + achievement.name;
+
+        }
+
+    });
+
+    // Save unlocked achievements
+    localStorage.setItem(
+        "achievements",
+        JSON.stringify(unlocked)
+    );
+
+    // Render achievements
+    achievementList.innerHTML = "";
+
+    const earned = achievements.filter(function(achievement) {
+        return unlocked.includes(achievement.clicks);
+    });
+
+    if (earned.length === 0) {
+
+        achievementList.innerHTML =
+            '<p class="locked">No achievements yet. Pathetic.</p>';
+
+        return;
+    }
+
+    earned.forEach(function(achievement) {
+
+        const item = document.createElement("div");
+
+        item.className = "achievement-item";
+
+        item.innerHTML = `
+            🏆 <strong>${achievement.name}</strong>
+            <br>
+            <small>${achievement.description}</small>
+        `;
+
+        achievementList.appendChild(item);
+
+    });
+
+}
+
+
+/* =================================
+   13. MAIN CLICK EVENT
+================================= */
+
+clickButton.addEventListener("click", function() {
+
+    // Increase clicks
+    totalClicks++;
+    currentSession++;
+
+    // Save actual clicks
+    localStorage.setItem("totalClicks", totalClicks);
+
+    // Update game
+    updateDisplay();
+    updateAchievements();
+    showRandomMessage();
+
+
+    // Random events
+
+    // Every 13 clicks: fake counter
+    if (totalClicks % 13 === 0) {
+        activateFakeCounter();
+    }
+
+    // Every 25 clicks: unwanted popup
+    if (totalClicks % 25 === 0) {
+        showPopup();
+    }
+
+    // Every 37 clicks: screen glitch
+    if (totalClicks % 37 === 0) {
+        activateGlitch();
+    }
+
+});
+
+
+/* =================================
+   14. INITIALIZE GAME
+================================= */
+
+updateDisplay();
+updateAchievements();

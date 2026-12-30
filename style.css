@@ -1,0 +1,428 @@
+
+/* =========================
+   1. GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    background: #252525;
+    font-family: 'VT323', monospace;
+    color: #222;
+
+    overflow-x: hidden;
+}
+
+.game-window {
+    width: 100%;
+    max-width: 600px;
+
+    background: #c0c0c0;
+    border: 4px solid white;
+
+    box-shadow:
+        5px 5px 0 #555,
+        10px 10px 0 #111;
+}
+
+/* =========================
+   2. HEADER
+========================= */
+
+.window-header {
+    display: flex;
+    justify-content: space-between;
+
+    background: #000080;
+    color: white;
+
+    padding: 8px 12px;
+    font-size: 22px;
+}
+
+/* =========================
+   3. MAIN CONTENT
+========================= */
+
+.game-content {
+    padding: 30px 25px;
+    text-align: center;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.online-dot {
+    width: 10px;
+    height: 10px;
+
+    background: #00bb00;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #00bb00;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 48px);
+    color: navy;
+    line-height: 1;
+}
+
+.subtitle {
+    margin-top: 10px;
+    font-size: 21px;
+    color: #555;
+}
+
+/* =========================
+   4. COUNTER
+========================= */
+
+.counter-box {
+    max-width: 350px;
+    margin: 30px auto;
+    padding: 15px;
+
+    background: #222;
+    color: #00ff66;
+
+    border: 4px inset #888;
+}
+
+.counter-box p {
+    font-size: 22px;
+}
+
+#click-count {
+    font-size: 75px;
+    line-height: 1.1;
+}
+
+.counter-box span {
+    font-size: 18px;
+}
+
+/* =========================
+   5. BUTTON AREA
+========================= */
+
+.button-area {
+    margin: 30px 0;
+}
+
+#button-stage {
+    position: relative;
+
+    width: 100%;
+    height: 110px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#click-button {
+    position: absolute;
+
+    font-family: 'VT323', monospace;
+    font-size: 35px;
+
+    padding: 15px 45px;
+
+    background: #ffcc00;
+    color: #111;
+
+    border: 4px outset white;
+
+    cursor: pointer;
+    white-space: nowrap;
+
+    transition:
+        transform 0.08s,
+        background 0.1s,
+        left 0.15s,
+        top 0.15s;
+
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#click-button:hover {
+    background: #ffe45c;
+}
+
+#click-button:active {
+    border-style: inset;
+    transform: translate(-50%, -50%) scale(0.94);
+}
+
+#random-message {
+    margin-top: 20px;
+    font-size: 22px;
+    min-height: 28px;
+}
+
+/* =========================
+   6. STATISTICS
+========================= */
+
+.stats {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.stat-card {
+    flex: 1;
+    padding: 12px 5px;
+
+    background: #ddd;
+    border: 3px inset #888;
+}
+
+.stat-card span {
+    display: block;
+    font-size: 17px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 25px;
+    color: navy;
+    margin-top: 5px;
+}
+
+/* =========================
+   7. ACHIEVEMENTS
+========================= */
+
+.achievement-box {
+    margin-top: 25px;
+    padding: 15px;
+
+    background: #eee;
+    border: 3px inset #888;
+
+    text-align: left;
+}
+
+.achievement-box h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: navy;
+}
+
+.achievement-item {
+    padding: 8px;
+    margin-top: 7px;
+
+    background: #d5ffd5;
+    border: 2px solid #398b39;
+
+    font-size: 19px;
+}
+
+.locked {
+    color: #777;
+    font-size: 18px;
+}
+
+/* =========================
+   8. DISCLAIMER
+========================= */
+
+.disclaimer {
+    margin-top: 30px;
+    padding: 10px;
+
+    background: #ffff99;
+    border: 2px dashed #888;
+
+    font-size: 19px;
+}
+
+footer {
+    background: #888;
+    text-align: center;
+    padding: 10px;
+    font-size: 17px;
+}
+
+/* =========================
+   9. RANDOM POPUP
+========================= */
+
+#popup-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    z-index: 1000;
+}
+
+#popup-overlay.hidden {
+    display: none;
+}
+
+.popup-window {
+    width: 90%;
+    max-width: 350px;
+
+    background: #c0c0c0;
+    border: 4px outset white;
+
+    box-shadow: 5px 5px 0 black;
+}
+
+.popup-header {
+    display: flex;
+    justify-content: space-between;
+
+    background: navy;
+    color: white;
+
+    padding: 7px 10px;
+    font-size: 20px;
+}
+
+.popup-header button {
+    padding: 0 7px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.popup-content {
+    padding: 25px;
+    text-align: center;
+}
+
+.popup-content span {
+    font-size: 40px;
+}
+
+.popup-content p {
+    font-size: 23px;
+    margin: 15px 0;
+}
+
+#popup-ok {
+    padding: 8px 20px;
+
+    font-family: inherit;
+    font-size: 20px;
+
+    border: 3px outset white;
+    cursor: pointer;
+}
+
+/* =========================
+   10. SCREEN GLITCH
+========================= */
+
+body.glitch {
+    animation: screen-glitch 0.12s infinite;
+}
+
+body.glitch .game-window {
+    filter: hue-rotate(100deg) contrast(1.5);
+    transform: translateX(3px);
+}
+
+#glitch-overlay {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 900;
+
+    opacity: 0;
+}
+
+body.glitch #glitch-overlay {
+    opacity: 1;
+
+    background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        rgba(255, 0, 0, 0.15) 4px,
+        rgba(0, 255, 255, 0.15) 5px
+    );
+}
+
+@keyframes screen-glitch {
+    0% {
+        transform: translate(0);
+    }
+
+    25% {
+        transform: translate(2px, -1px);
+    }
+
+    50% {
+        transform: translate(-2px, 1px);
+    }
+
+    75% {
+        transform: translate(1px, 2px);
+    }
+
+    100% {
+        transform: translate(0);
+    }
+}
+
+/* =========================
+   11. MOBILE
+========================= */
+
+@media (max-width: 450px) {
+    .game-content {
+        padding: 25px 12px;
+    }
+
+    #click-button {
+        padding: 13px 25px;
+        font-size: 30px;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat-card strong {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.glitch {
+        animation: none;
+    }
+
+    body.glitch .game-window {
+        transform: none;
+    }
+}
