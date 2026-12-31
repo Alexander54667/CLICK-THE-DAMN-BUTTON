@@ -523,3 +523,155 @@ acceptFateButton.addEventListener("click", () => {
     gameOverOverlay.style.display = "none";
 
 });
+
+
+/* =========================
+   MISSION 003.3: BUTTON BETRAYAL
+========================= */
+
+const betrayalButton = document.getElementById("click-button");
+const betrayalMessage = document.getElementById("betrayal-message");
+const angerLevelDisplay = document.getElementById("anger-level");
+
+let buttonAnger = 0;
+let betrayalTriggered = false;
+
+const normalDialogues = [
+    "The button is feeling normal.",
+    "Please click responsibly.",
+    "I am just a button.",
+    "Everything is fine. Probably."
+];
+
+const annoyedDialogues = [
+    "Hey... stop clicking me.",
+    "That was unnecessary.",
+    "I'M STARTING TO GET ANNOYED.",
+    "You really have nothing better to do?",
+    "STOP TOUCHING ME!"
+];
+
+const angryDialogues = [
+    "I HATE THIS JOB!",
+    "DON'T CLICK ME!",
+    "I'M WARNING YOU!",
+    "YOU ARE MY WORST USER.",
+    "WHY ARE YOU LIKE THIS?!"
+];
+
+const betrayalDialogues = [
+    "I TRUSTED YOU.",
+    "YOU WERE SUPPOSED TO BE DIFFERENT.",
+    "THIS IS PERSONAL NOW.",
+    "I WILL NEVER FORGIVE YOU.",
+    "OUR FRIENDSHIP IS OVER."
+];
+
+
+function triggerMaximumBetrayal() {
+
+    if (betrayalTriggered) return;
+
+    betrayalTriggered = true;
+
+    // Activate chaos effects
+    document.body.classList.add("max-chaos");
+    betrayalButton.classList.add("max-chaos");
+
+    betrayalMessage.textContent = "YOU BROKE ME.";
+
+    // Create betrayal popup
+    const betrayalPopup = document.createElement("div");
+
+    betrayalPopup.id = "betrayal-popup";
+
+    betrayalPopup.innerHTML = `
+        <div class="betrayal-popup-window">
+            <h2>⚠ SYSTEM BETRAYAL</h2>
+
+            <p>
+                YOU CLICKED TOO MUCH.
+                <br>
+                I TRUSTED YOU.
+            </p>
+
+            <p>
+                BUTTON.EXE HAS LOST ITS MIND.
+            </p>
+
+            <button id="betrayal-accept">
+                I REGRET NOTHING
+            </button>
+        </div>
+    `;
+
+    document.body.appendChild(betrayalPopup);
+
+    betrayalPopup.style.display = "flex";
+
+    // Close popup
+    document.getElementById("betrayal-accept")
+        .addEventListener("click", () => {
+
+            betrayalPopup.style.display = "none";
+
+            document.body.classList.remove("max-chaos");
+        });
+
+}
+
+betrayalButton.addEventListener("click", () => {
+
+    // Increase anger
+    buttonAnger += 1;
+
+    // Maximum anger is 100%
+    if (buttonAnger > 100) {
+        buttonAnger = 100;
+    }
+
+    // Update anger display
+    angerLevelDisplay.textContent = buttonAnger + "%";
+
+    // Choose dialogue based on anger
+    let dialoguePool;
+
+    if (buttonAnger < 25) {
+        dialoguePool = normalDialogues;
+    } else if (buttonAnger < 50) {
+        dialoguePool = annoyedDialogues;
+    } else if (buttonAnger < 75) {
+        dialoguePool = angryDialogues;
+    } else {
+        dialoguePool = betrayalDialogues;
+    }
+
+    // Random dialogue
+    const randomIndex = Math.floor(
+        Math.random() * dialoguePool.length
+    );
+
+    betrayalMessage.textContent = dialoguePool[randomIndex];
+
+    // Change button appearance
+    if (buttonAnger >= 50) {
+        betrayalButton.classList.add("angry");
+    }
+
+    // Change button text
+    if (buttonAnger < 25) {
+        betrayalButton.textContent = "CLICK ME!!";
+    } else if (buttonAnger < 50) {
+        betrayalButton.textContent = "DON'T CLICK ME!";
+    } else if (buttonAnger < 75) {
+        betrayalButton.textContent = "STOP TOUCHING ME!";
+    } else {
+        betrayalButton.textContent = "I TRUSTED YOU.";
+    }
+
+// MISSION 003.3: MAXIMUM BETRAYAL
+if (buttonAnger >= 100) {
+    triggerMaximumBetrayal();
+}
+
+});
