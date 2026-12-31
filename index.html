@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
@@ -63,9 +63,15 @@
 
         <!-- MISSION 003: FAKE LOADING SCREEN -->
         <section id="loading-section">
+
             <button id="useless-button">
                 DO SOMETHING USELESS
             </button>
+
+            <button id="game-over-button">
+                END MY SUFFERING
+            </button>
+
         </section>
 
         <div id="fake-loading-overlay">
@@ -152,6 +158,29 @@
 
     </div>
 
+    <!-- MISSION 003.2: FAKE GAME OVER -->
+
+    <div id="game-over-overlay">
+
+        <div class="game-over-window">
+
+            <h1>GAME OVER</h1>
+
+            <p id="game-over-message">
+                Your journey has ended.
+            </p>
+
+            <p class="game-over-small">
+                Nobody knows why you played this game.
+            </p>
+
+            <button id="accept-fate">
+                I ACCEPT MY FATE
+            </button>
+
+        </div>
+
+    </div>
 
 
     <script src="script.js"></script>

@@ -514,3 +514,92 @@ body.glitch #glitch-overlay {
 .loading-small-text {
     font-size: 18px;
 }
+
+/* =========================
+   12. FAKE GAME OVER
+========================= */
+
+#game-over-button {
+    display: inline-block;
+    margin: 12px 8px;
+    padding: 12px 18px;
+
+    background: #c0c0c0;
+    color: darkred;
+
+    border: 2px outset white;
+
+    font-family: "VT323", monospace;
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+#game-over-button:active {
+    border: 2px inset white;
+}
+
+#game-over-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    background: rgba(35, 0, 0, 0.92);
+
+    z-index: 10000;
+
+    justify-content: center;
+    align-items: center;
+}
+
+.game-over-window {
+    width: 380px;
+    max-width: 85%;
+
+    padding: 25px;
+
+    background: #1b0000;
+    border: 4px outset #ff5555;
+
+    color: white;
+    text-align: center;
+
+    font-family: "VT323", monospace;
+}
+
+.game-over-window h1 {
+    color: #ff2222;
+    font-size: 55px;
+    margin: 10px 0;
+
+    text-shadow: 3px 3px black;
+}
+
+#game-over-message {
+    font-size: 25px;
+    min-height: 35px;
+}
+
+.game-over-small {
+    color: #aaa;
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+#accept-fate {
+    padding: 12px 20px;
+
+    background: #c0c0c0;
+    color: darkred;
+
+    border: 3px outset white;
+
+    font-family: "VT323", monospace;
+    font-size: 23px;
+
+    cursor: pointer;
+}
+
+#accept-fate:active {
+    border: 3px inset white;
+}

@@ -476,3 +476,50 @@ uselessButton.addEventListener("click", () => {
 
     }, 300);
 });
+
+// =========================
+// MISSION 003.2: FAKE GAME OVER
+// =========================
+
+const gameOverButton = document.getElementById("game-over-button");
+
+const gameOverOverlay = document.getElementById("game-over-overlay");
+
+const gameOverMessage = document.getElementById("game-over-message");
+
+const acceptFateButton = document.getElementById("accept-fate");
+
+
+const gameOverMessages = [
+    "You clicked a button. And lost.",
+    "Your button privileges have been revoked.",
+    "The button is disappointed in you.",
+    "You had one job.",
+    "Congratulations. You wasted another minute.",
+    "Your gaming career is over.",
+    "Even the button gave up on you.",
+    "There is no escape from this website."
+];
+
+
+// SHOW GAME OVER
+gameOverButton.addEventListener("click", () => {
+
+    const randomIndex = Math.floor(
+        Math.random() * gameOverMessages.length
+    );
+
+    gameOverMessage.textContent =
+        gameOverMessages[randomIndex];
+
+    gameOverOverlay.style.display = "flex";
+
+});
+
+
+// CLOSE GAME OVER
+acceptFateButton.addEventListener("click", () => {
+
+    gameOverOverlay.style.display = "none";
+
+});
