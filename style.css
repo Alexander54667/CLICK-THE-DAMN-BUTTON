@@ -450,7 +450,7 @@ body.glitch #glitch-overlay {
     font-size: 22px;
 
     cursor: pointer;
-
+}
 
 #useless-button:active {
     border: 2px inset white;
