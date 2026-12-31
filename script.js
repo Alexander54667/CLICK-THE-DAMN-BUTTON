@@ -406,3 +406,73 @@ clickButton.addEventListener("click", function() {
 
 updateDisplay();
 updateAchievements();
+
+// MISSION 003: FAKE LOADING SCREEN
+
+const uselessButton = document.getElementById("useless-button");
+const loadingOverlay = document.getElementById("fake-loading-overlay");
+const loadingProgress = document.getElementById("loading-progress");
+const loadingPercent = document.getElementById("loading-percent");
+const loadingText = document.getElementById("loading-text");
+
+const loadingMessages = [
+    "Preparing uselessness...",
+    "Calculating absolutely nothing...",
+    "Asking the button for permission...",
+    "Downloading 0 braincells...",
+    "Making your computer confused...",
+    "Almost doing something...",
+    "Please do not question your life...",
+    "Finalizing nothing..."
+];
+
+uselessButton.addEventListener("click", () => {
+    loadingOverlay.style.display = "flex";
+
+    let progress = 0;
+
+    loadingProgress.style.width = "0%";
+    loadingPercent.textContent = "0%";
+
+    const loadingInterval = setInterval(() => {
+
+        // Progress kadang lambat, kadang cepat
+        progress += Math.random() * 8;
+
+        if (progress >= 99) {
+            progress = 99;
+        }
+
+        loadingProgress.style.width = progress + "%";
+        loadingPercent.textContent =
+            Math.floor(progress) + "%";
+
+        // Ganti pesan secara random
+        const randomMessage =
+            loadingMessages[
+                Math.floor(Math.random() * loadingMessages.length)
+            ];
+
+        loadingText.textContent = randomMessage;
+
+        // BERHENTI DI 99%
+        if (progress >= 99) {
+            clearInterval(loadingInterval);
+
+            setTimeout(() => {
+                loadingText.textContent =
+                    "CONGRATULATIONS. NOTHING HAPPENED.";
+
+                loadingPercent.textContent = "99%";
+
+                loadingProgress.style.width = "99%";
+
+                setTimeout(() => {
+                    loadingOverlay.style.display = "none";
+                }, 2500);
+
+            }, 1000);
+        }
+
+    }, 300);
+});

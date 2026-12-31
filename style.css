@@ -426,3 +426,91 @@ body.glitch #glitch-overlay {
         transform: none;
     }
 }
+
+/* MISSION 003: FAKE LOADING SCREEN */
+
+#loading-section {
+    display: block;
+    width: 100%;
+    margin: 25px auto;
+    text-align: center;
+    position: relative;
+}
+
+#useless-button {
+    display: inline-block;
+    padding: 12px 18px;
+
+    background: #c0c0c0;
+    color: black;
+
+    border: 2px outset white;
+
+    font-family: "VT323", monospace;
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+#useless-button:active {
+    border: 2px inset white;
+}
+
+#fake-loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    z-index: 9999;
+
+    justify-content: center;
+    align-items: center;
+}
+
+.loading-window {
+    width: 320px;
+    max-width: 90%;
+    background: #c0c0c0;
+    border: 3px outset white;
+    padding: 15px;
+    color: black;
+    font-family: "VT323", monospace;
+    text-align: center;
+}
+
+.loading-title {
+    background: navy;
+    color: white;
+    padding: 6px;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.loading-window h2 {
+    font-size: 25px;
+    min-height: 55px;
+}
+
+.loading-bar {
+    width: 100%;
+    height: 22px;
+    background: white;
+    border: 2px inset gray;
+    overflow: hidden;
+}
+
+#loading-progress {
+    width: 0%;
+    height: 100%;
+    background: limegreen;
+    transition: width 0.2s linear;
+}
+
+#loading-percent {
+    font-size: 25px;
+    margin: 10px;
+}
+
+.loading-small-text {
+    font-size: 18px;
+}
